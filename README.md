@@ -1,6 +1,6 @@
 # 我的工具箱
 
-纯静态的 Skill、工具、软件、网站与资源目录。首页直接提供搜索、分类和卡片列表，每个条目都有独立详情页。
+纯静态的 Skill、工具、软件、网站、资源与 AI福利目录。首页直接提供搜索、分类和卡片列表，每个条目都有独立详情页。
 
 ## 本地预览
 
@@ -20,18 +20,17 @@ node scripts/serve.mjs
 
 - `slug`：唯一英文地址，仅使用小写字母、数字和短横线。
 - `name`、`description`：名称和一句话用途。
-- `category`：`skill`、`tool`、`software`、`website` 或 `resource`。
+- `category`：`skill`、`tool`、`software`、`website`、`resource` 或 `ai-benefits`（AI福利）。
 - `icon`：图标名称，见 `scripts/icons.mjs`。
 - `color`：`sage`、`lavender`、`mint`、`peach`、`rose`、`blue` 或 `gold`。
 - `tags`、`keywords`：标签与额外搜索关键词。
-- `demo`：示例条目设为 `true`；实际内容设为 `false`。
 - `environment`、`features`、`steps`、`notes`：详情页正文。
 - `example`：可选的示例指令，提供复制按钮。
 - `installCommand`：可选的实际安装命令，提供独立复制按钮；没有时不展示安装区域。
 - `url`、`action`：可选的 HTTPS 入口及按钮文字，例如「前往官网」「下载软件」。未填写时不展示入口。
 - `local`：仅用于本仓库 `demos/名称/` 下的本地页面。
 
-初始目录包含 11 个明确标注的示例和原仓库的地月模型。示例没有关联下载地址或安装命令，之后可替换为实际内容。移除条目时，删除对应的 `items/slug/` 目录，避免保留旧地址。
+目录目前收录 Word 转 PDF 与地月系三维模型，AI福利分类暂时为空。只添加实际可用的内容。移除条目时，删除对应的 `items/slug/` 目录，避免保留旧地址。
 
 ## 页面与交互
 

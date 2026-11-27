@@ -120,6 +120,9 @@
     clear.hidden = !search.value;
     empty.hidden = count > 0;
     grid.hidden = count === 0;
+    const emptyCategory = category !== 'all' && terms.length === 0;
+    $('h2', empty).textContent = emptyCategory ? '这个分类还没有内容' : '没有找到匹配的内容';
+    $('p', empty).textContent = emptyCategory ? '后续收录的内容会显示在这里。' : '试试其他关键词，或清除当前筛选。';
   }
 
   form.addEventListener('submit', event => { event.preventDefault(); persistQuery(); render(); });

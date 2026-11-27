@@ -7,6 +7,7 @@ import { icon } from './icons.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const esc = (value = '') => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const categoryName = id => categories.find(c => c.id === id)?.name || id;
+const categoryList = categories.filter(c => c.id !== 'all').map(c => c.name).join('、');
 
 function header(prefix, home = false) {
   return `<header class="site-header"><div class="header-inner">
@@ -25,8 +26,7 @@ function sharedUi() {
   return `<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
     <div class="dialog-heading"><span class="eyebrow">QUICK GUIDE</span><button class="icon-button" type="button" data-close-help aria-label="关闭使用说明">${icon('close')}</button></div>
     <h2 id="help-title">使用说明</h2><p>按用途寻找需要的内容，打开详情查看使用方式。</p>
-    <ul class="help-list"><li>${icon('search')}<div><strong>搜索名称或用途</strong><span>支持名称、简介和标签，例如「文档」「设计」。</span></div></li><li>${icon('grid')}<div><strong>按类型浏览</strong><span>使用分类筛选 Skill、工具、软件、网站和资源。</span></div></li><li>${icon('external')}<div><strong>查看详细信息</strong><span>详情页包含功能、操作步骤与可用入口。</span></div></li></ul>
-    <div class="help-note">带「示例」标记的条目用于预览，暂未提供安装或下载入口。</div>
+    <ul class="help-list"><li>${icon('search')}<div><strong>搜索名称或用途</strong><span>支持名称、简介和标签，例如「文档」「设计」。</span></div></li><li>${icon('grid')}<div><strong>按类型浏览</strong><span>使用分类筛选 ${esc(categoryList)}。</span></div></li><li>${icon('external')}<div><strong>查看详细信息</strong><span>详情页包含功能、操作步骤与可用入口。</span></div></li></ul>
     <button class="primary-button dialog-done" type="button" data-close-help>知道了 ${icon('check')}</button>
   </dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
@@ -48,7 +48,7 @@ function card(item) {
   const search = [item.name, item.description, categoryName(item.category), ...item.tags, item.keywords || ''].join(' ').normalize('NFKC').toLowerCase();
   return `<article class="tool-card" data-category="${esc(item.category)}" data-name="${esc(item.name)}" data-search="${esc(search)}">
     <div class="card-top"><span class="tool-icon color-${item.color}">${icon(item.icon)}</span><span class="card-type">${esc(categoryName(item.category))}</span></div>
-    <h2><a class="card-link" href="items/${item.slug}/">${esc(item.name)}</a>${item.demo ? '<span class="demo-badge">示例</span>' : ''}</h2>
+    <h2><a class="card-link" href="items/${item.slug}/">${esc(item.name)}</a></h2>
     <p class="card-description">${esc(item.description)}</p>
     <div class="card-bottom"><div class="tags">${item.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div><span class="card-arrow">${icon('arrow')}</span></div>
   </article>`;
@@ -82,7 +82,7 @@ const home = `${header('./', true)}<main id="main" class="home-main">
   <section class="empty-state" id="empty-state" hidden><span class="empty-icon">${icon('search')}</span><h2>没有找到匹配的内容</h2><p>试试其他关键词，或清除当前筛选。</p><button class="secondary-button" id="reset-filters" type="button">清除筛选 ${icon('arrow')}</button></section>
   <noscript><p class="noscript-note">全部内容已列出。启用 JavaScript 后可使用搜索与分类筛选。</p></noscript>
 </main>${footer()}${sharedUi()}`;
-await writeFile(resolve(root, 'index.html'), document('我的工具箱', 'Skill、工具、软件、网站与资源，按用途查找并查看使用方法。', home));
+await writeFile(resolve(root, 'index.html'), document('我的工具箱', `${categoryList}，按用途查找并查看使用方法。`, home));
 
 for (const item of items) {
   const prefix = '../../';
@@ -101,8 +101,7 @@ for (const item of items) {
   const content = `${header(prefix)}<main id="main" class="detail-main">
     <a class="back-link" href="${prefix}index.html" data-back-catalog>${icon('back')}返回工具箱</a>
     <div class="detail-layout"><article class="detail-article">
-      <header class="detail-heading"><span class="tool-icon detail-icon color-${item.color}">${icon(item.icon)}</span><div class="detail-title-meta"><span class="type-label">${esc(categoryName(item.category))}</span>${item.demo ? '<span class="demo-badge">示例</span>' : ''}</div><h1>${esc(item.name)}</h1><p class="detail-description">${esc(item.description)}</p><div class="tags">${item.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>${action ? `<div class="detail-actions">${action}</div>` : ''}</header>
-${item.demo ? '<div class="sample-notice">这是用于预览的示例条目，安装与下载入口待补充。</div>' : ''}
+      <header class="detail-heading"><span class="tool-icon detail-icon color-${item.color}">${icon(item.icon)}</span><div class="detail-title-meta"><span class="type-label">${esc(categoryName(item.category))}</span></div><h1>${esc(item.name)}</h1><p class="detail-description">${esc(item.description)}</p><div class="tags">${item.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>${action ? `<div class="detail-actions">${action}</div>` : ''}</header>
       ${sections.map(s => `<section class="content-section" id="${s.id}"><h2>${s.title}</h2>${s.html}</section>`).join('')}
     </article><aside class="detail-sidebar" aria-label="页面目录"><div class="sidebar-heading">本页内容</div><nav>${sections.map(s => `<a href="#${s.id}">${s.title}</a>`).join('')}</nav><div class="sidebar-separator"></div><span class="sidebar-label">内容类型</span><span class="sidebar-value">${icon(categories.find(c => c.id === item.category).icon)}${esc(categoryName(item.category))}</span>${url ? `<a class="sidebar-source" href="${esc(url)}"${item.local ? '' : ' target="_blank" rel="noopener noreferrer"'}>${esc(item.action || '前往原项目')}${icon('external')}</a>` : ''}</aside></div>
     <section class="related-section"><div class="related-heading"><h2>继续浏览</h2><a href="${prefix}index.html">全部内容 ${icon('arrow')}</a></div><div class="tool-grid">${related.map(i => card(i).replace(`href="items/${i.slug}/"`, `href="../${i.slug}/"`)).join('')}</div></section>

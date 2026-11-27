@@ -91,7 +91,6 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 23px; 
 .tool-card h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; font-size: 16px; font-weight: 650; line-height: 1.5; letter-spacing: .2px; }
 .card-link::after { content: ''; position: absolute; inset: 0; border-radius: 13px; }
 .card-link:focus-visible { outline: none; }
-.demo-badge { border: 1px dashed var(--line); color: var(--subtle); font-size: 9px; font-weight: 400; padding: 0 5px; line-height: 1.6; border-radius: 4px; }
 .card-description { color: var(--muted); font-size: 13px; line-height: 1.9; margin: 0; min-height: 50px; overflow-wrap: anywhere; }
 .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 23px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -126,7 +125,6 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 23px; 
 .help-list li > .icon { width: 19px; height: 19px; margin-top: 3px; color: var(--accent); }
 .help-list strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
 .help-list li span { color: var(--muted); font-size: 12px; }
-.help-note { font-size: 11px; color: var(--muted); padding: 12px; border-radius: 7px; background: var(--surface-soft); }
 .dialog-done { width: 100%; margin-top: 22px; }
 .toast { position: fixed; bottom: 28px; left: 50%; transform: translate(-50%, 12px); padding: 11px 22px; max-width: calc(100% - 32px); width: max-content; background: var(--text); color: var(--bg); border-radius: 10px; box-shadow: var(--shadow); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 200; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
@@ -157,7 +155,6 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 23px; 
 .sidebar-value .icon { width: 16px; height: 16px; }
 .sidebar-source { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--accent); margin-top: 21px; }
 .sidebar-source .icon { width: 14px; height: 14px; }
-.sample-notice { padding: 12px 15px; background: var(--surface-soft); border-radius: 7px; font-size: 11px; color: var(--muted); margin-bottom: 28px; }
 .content-section { margin: 0 0 33px; scroll-margin-top: 24px; }
 .content-section h2 { font-size: 17px; font-weight: 600; margin: 0 0 17px; }
 .content-section p, .content-section li { font-size: 13px; line-height: 1.95; color: var(--muted); }
@@ -193,8 +190,8 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 23px; 
   .home-main { margin-top: 26px; margin-bottom: 40px; } .search-form { height: 54px; padding: 0 15px; gap: 10px; border-radius: 11px; }
   .search-form input { font-size: 13px; } .search-shortcut { display: none; }
   .catalog-toolbar { margin-top: 19px; padding-bottom: 14px; gap: 14px; }
-  .categories { flex: 0 0 100%; gap: 5px; justify-content: space-between; }
-  .category-button { flex-direction: column; gap: 5px; padding: 8px 10px; min-width: 42px; font-size: 11px; border-radius: 9px; }
+  .categories { flex: 0 0 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .category-button { flex-direction: column; gap: 5px; padding: 8px 0; min-width: 0; font-size: 11px; border-radius: 9px; }
   .category-button > .icon { width: 17px; height: 17px; } .category-count { display: none; }
   .sort-control { margin-left: auto; } .sort-control select { padding: 2px 0; font-size: 11px; }
   .results-meta { margin-top: -31px; margin-bottom: 24px; padding-right: 120px; min-height: 19px; width: max-content; max-width: 100%; gap: 10px; font-size: 10px; }
@@ -213,10 +210,10 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 23px; 
   .tool-grid, .related-section .tool-grid { grid-template-columns: minmax(0, 1fr); }
   .header-inner, .home-main, .site-footer, .detail-main { margin-left: 19px; margin-right: 19px; }
   .help-button span { display: none; } .help-button { padding: 9px; } .header-actions { gap: 4px; }
-  .category-button { padding: 9px 8px; } .tool-card { padding: 23px; } .card-top { margin-bottom: 17px; }
+  .category-button { padding: 9px 0; } .tool-card { padding: 23px; } .card-top { margin-bottom: 17px; }
   .card-description { min-height: 0; } .card-bottom { padding-top: 22px; } .tool-card h2 { font-size: 16px; }
   .detail-article { padding: 24px 21px 6px; } .related-section .tool-card:last-child { display: flex; }
   .help-dialog { padding: 23px; }
 }
-@media (max-width: 360px) { .category-button { padding: 8px 6px; min-width: 35px; } .categories { gap: 2px; } .brand-name { font-size: 17px; } }
+@media (max-width: 360px) { .category-button { padding: 8px 0; font-size: 10px; } .categories { gap: 2px; } .brand-name { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }

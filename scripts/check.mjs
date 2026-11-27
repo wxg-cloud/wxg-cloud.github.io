@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { categories, items } from '../content/catalog.mjs';
@@ -29,7 +29,11 @@ for (const file of files) {
 const home = await readFile(resolve(root, 'index.html'), 'utf8');
 assert.equal((home.match(/class="tool-card"/g) || []).length, items.length);
 for (const c of categories) assert(home.includes(`data-filter="${c.id}"`), `Missing category: ${c.name}`);
-assert.deepEqual(categories.map(c => c.name), ['全部', 'Skill', '工具', '软件', '网站', '资源']);
+assert.deepEqual(categories.map(c => c.name), ['全部', 'Skill', '工具', '软件', '网站', '资源', 'AI福利']);
+assert(!items.some(item => item.demo), 'Demo entries must not be published');
+const detailFolders = (await readdir(resolve(root, 'items'), { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+assert.deepEqual(detailFolders, items.map(item => item.slug).sort(), 'Stale detail pages must be removed');
+assert(!home.includes('示例'), 'Homepage must not contain demo notices');
 const archived = await readFile(resolve(root, 'demos/earth-moon/index.html'), 'utf8');
 assert(archived.includes('Three.js 地月系三维交互模型'), 'Original page was not retained');
 console.log(`Checked ${files.length} pages, ${links} local links, all categories and the retained model.`);
