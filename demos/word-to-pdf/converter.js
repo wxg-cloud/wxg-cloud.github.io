@@ -90,13 +90,17 @@
     const doc = frame.contentDocument;
     const target = doc.getElementById('document');
     const styles = doc.getElementById('document-styles');
-    await window.docx.renderAsync(buffer, target, styles, {
+    const options = {
       className: 'docx', inWrapper: true, hideWrapperOnPrint: true,
       breakPages: true, ignoreLastRenderedPageBreak: false,
       renderHeaders: true, renderFooters: true, renderFootnotes: true,
       renderEndnotes: true, renderComments: false, renderChanges: false,
       renderAltChunks: false, useBase64URL: true,
-    });
+    };
+    const parsed = await window.docx.parseAsync(buffer, options);
+    const layout = window.toolboxWordLayout.prepare(parsed);
+    const rendered = await window.docx.renderDocument(parsed, options);
+    for (const node of rendered) (node.nodeName === 'STYLE' ? styles : target).append(node);
     // Hyperlinks are visible text in the preview and cannot navigate the frame.
     target.querySelectorAll('a').forEach(link => { link.removeAttribute('href'); link.removeAttribute('target'); });
     target.querySelectorAll('iframe,object,embed,script,form').forEach(element => element.remove());
@@ -110,6 +114,7 @@
     if ([...target.querySelectorAll('img')].some(img => !img.naturalWidth)) {
       throw new Error('部分图片无法显示，请用 Word 或 WPS 重新保存文档后再试。');
     }
+    layout.apply(target);
     const printStyle = doc.createElement('style');
     let pageRules = '';
     sections.forEach((section, index) => {
@@ -155,7 +160,7 @@
     if (!/\.docx$/i.test(file.name)) { message('请选择 .docx 格式的 Word 文档。', 'error'); return; }
     if (!file.size) { message('文件为空，请重新选择有效的 Word 文档。', 'error'); return; }
     if (file.size > maxBytes) { message('文件超过 20 MB，请压缩图片或拆分文档后重试。', 'error'); return; }
-    if (!window.JSZip || !window.docx) { message('文档解析组件未能加载，请刷新页面后重试。', 'error'); return; }
+    if (!window.JSZip || !window.docx || !window.toolboxWordLayout) { message('文档解析组件未能加载，请刷新页面后重试。', 'error'); return; }
     const token = generation;
     $('#file-info').hidden = false;
     $('#file-name').textContent = file.name;
@@ -215,5 +220,5 @@
       message('已打开打印窗口。请选择「另存为 PDF」或「Microsoft Print to PDF」，核对页数后保存。', 'ready');
     } catch { message('浏览器未能打开打印窗口，建议使用桌面版 Chrome 或 Edge 重试。', 'error'); }
   });
-  if (!window.JSZip || !window.docx) message('文档解析组件未能加载，请刷新页面后重试。', 'error');
+  if (!window.JSZip || !window.docx || !window.toolboxWordLayout) message('文档解析组件未能加载，请刷新页面后重试。', 'error');
 })();

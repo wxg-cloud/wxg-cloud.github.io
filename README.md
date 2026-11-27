@@ -58,3 +58,7 @@ node scripts/serve.mjs
 文档不上传、不保存到浏览器存储。解析库与许可证随站点放在 `assets/vendor/`，预览使用禁止脚本和网络访问的独立框架。解压总量限 100 MB、文件条目限 2000 个。
 
 旧版 `.doc` 请先在 Word / WPS 中另存为 `.docx`。浏览器排版无法保证与 Word 完全一致，复杂公式、浮动对象、批注或修订请用原软件导出 PDF。导出调用浏览器原生打印，手机上的保存方式取决于系统。
+
+制表符会按文档中的制表位计算实际宽度，保留表单填写线、点状引导线及样式中继承的制表位。尺寸在预览缩放前计算，打印时使用相同的物理宽度。
+
+安装可选的 Playwright 开发依赖后，可执行 `npm run test:word-layout` 验证制表位回归。也可设置 `PLAYWRIGHT_MODULE` 指向已有 Playwright 模块、`TOOLBOX_BROWSER` 指向 Chromium / Edge 可执行文件。测试使用内存中生成的通用文档，不包含用户文件，输出保存在被忽略的 `.artifacts/word-layout-test/`。
