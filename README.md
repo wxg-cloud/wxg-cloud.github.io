@@ -1,1 +1,52 @@
-# wxg.github.io
+# 我的工具箱
+
+纯静态的 Skill、工具、软件、网站与资源目录。首页直接提供搜索、分类和卡片列表，每个条目都有独立详情页。
+
+## 本地预览
+
+需要 Node.js 18 或更高版本，不需要安装依赖。
+
+```sh
+node scripts/build.mjs
+node scripts/check.mjs
+node scripts/serve.mjs
+```
+
+浏览器打开 `http://127.0.0.1:4173`。设置 `TOOLBOX_PORT` 可以调整端口。
+
+## 维护内容
+
+编辑 `content/catalog.mjs` 中的 `items`，然后重新执行 `node scripts/build.mjs`。首页与详情页由该脚本生成，生成后的 HTML 一起提交即可。
+
+- `slug`：唯一英文地址，仅使用小写字母、数字和短横线。
+- `name`、`description`：名称和一句话用途。
+- `category`：`skill`、`tool`、`software`、`website` 或 `resource`。
+- `icon`：图标名称，见 `scripts/icons.mjs`。
+- `color`：`sage`、`lavender`、`mint`、`peach`、`rose`、`blue` 或 `gold`。
+- `tags`、`keywords`：标签与额外搜索关键词。
+- `demo`：示例条目设为 `true`；实际内容设为 `false`。
+- `environment`、`features`、`steps`、`notes`：详情页正文。
+- `example`：可选的示例指令，提供复制按钮。
+- `installCommand`：可选的实际安装命令，提供独立复制按钮；没有时不展示安装区域。
+- `url`、`action`：可选的 HTTPS 入口及按钮文字，例如「前往官网」「下载软件」。未填写时不展示入口。
+- `local`：仅用于本仓库 `demos/名称/` 下的本地页面。
+
+初始目录包含 11 个明确标注的示例和原仓库的地月模型。示例没有关联下载地址或安装命令，之后可替换为实际内容。移除条目时，删除对应的 `items/slug/` 目录，避免保留旧地址。
+
+## 页面与交互
+
+- 首页：`index.html`。
+- 独立详情：`items/slug/index.html`。
+- 自定义错误页面：`404.html`。
+- 原地月模型：`demos/earth-moon/index.html`，原内容完整保留。
+- 搜索名称、简介、分类、标签与关键词，空格分隔的关键词共同匹配。
+- 分类、搜索、排序同步到 URL；返回列表保留筛选条件。
+- `/` 聚焦搜索框，`Esc` 清空搜索；支持空结果状态。
+- 浅色 / 深色模式在当前浏览器保存。
+- JavaScript 不可用时，首页仍展示全部卡片，详情页正文及普通链接可用。
+
+## GitHub Pages
+
+生成后的文件可以直接作为静态站点托管，无后端与运行时构建依赖。保留 `CNAME` 中的原域名 `wxg.loc.cc`。`404.html` 使用根路径资源，面向当前用户站点或自定义域名部署。
+
+更新 `main` 分支并使用仓库既有 Pages 配置发布即可。原地月模型仍依赖外部 CDN，新的工具箱页面不加载第三方字体、脚本或图片。
