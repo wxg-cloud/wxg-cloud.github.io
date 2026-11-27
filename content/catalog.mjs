@@ -11,6 +11,16 @@ export const categories = [
 
 export const items = [
   {
+    slug: 'word-to-pdf', name: 'Word 转 PDF', category: 'tool', icon: 'document', color: 'blue',
+    description: '在浏览器中预览 Word 文档，通过另存为 PDF 导出，文件无需上传。',
+    tags: ['文档转换', '本地处理'], keywords: 'word docx pdf 转换 导出 打印 办公', demo: false,
+    environment: '建议使用桌面版 Chrome 或 Edge；支持 .docx，单个文件最大 20 MB。',
+    features: ['选择或拖入 Word 文档，在本地解析文字、表格与图片。', '预览文档后，通过浏览器打印窗口另存为 PDF。', '解析库随网站提供，文档内容不上传到服务器。'],
+    steps: ['点击「打开转换工具」，选择或拖入一个 .docx 文件。', '等待预览完成，核对内容与排版。', '点击「导出 PDF」，在打印窗口选择「另存为 PDF」或「Microsoft Print to PDF」。', '关闭打印页眉页脚，核对纸张尺寸与页数后保存。'],
+    notes: '旧版 .doc 文件请先用 Word 或 WPS 另存为 .docx。浏览器排版可能与 Word 有差异，复杂公式、浮动对象、批注和修订等内容请用原软件导出 PDF。',
+    url: 'demos/word-to-pdf/', local: true, action: '打开转换工具',
+  },
+  {
     slug: 'document-skill', name: '文档处理 Skill', category: 'skill', icon: 'document', color: 'sage',
     description: '把零散资料整理成结构清晰的文档，让重复的排版工作更轻松。',
     tags: ['文档处理', '办公效率'], keywords: 'word docx 文档 写作', demo: true,

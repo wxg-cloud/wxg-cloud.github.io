@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { categories, items } from '../content/catalog.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const files = ['index.html', '404.html', ...items.map(item => `items/${item.slug}/index.html`)];
+const files = ['index.html', '404.html', 'demos/word-to-pdf/index.html', ...items.map(item => `items/${item.slug}/index.html`)];
 let links = 0;
 for (const file of files) {
   const html = await readFile(resolve(root, file), 'utf8');

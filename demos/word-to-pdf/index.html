@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="本地预览 DOCX 文档，通过浏览器另存为 PDF，文件无需上传。">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Word 转 PDF · 我的工具箱</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="./converter.css">
+  <script src="../../assets/app.js" defer></script>
+  <script src="../../assets/vendor/jszip.min.js" defer></script>
+  <script src="../../assets/vendor/docx-preview.min.js" defer></script>
+  <script src="./converter.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../../index.html" aria-label="我的工具箱首页"><span class="brand-mark"><svg class="icon" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 10h18M9 10v3h6v-3"/><rect x="3" y="7" width="18" height="14" rx="3"/></svg></span><span class="brand-name">我的工具箱<span class="brand-caption">TOOLBOX</span></span></a>
+    <nav class="header-actions" aria-label="辅助导航">
+      <a class="browse-link" href="../../index.html?category=tool">浏览工具箱 ↗</a>
+      <button class="icon-button theme-button" type="button" data-theme-toggle aria-label="切换深色模式" aria-pressed="false"><svg class="icon sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 13a9 9 0 0 1-9.8-9.8A9 9 0 1 0 20.8 13Z"/></svg></button>
+    </nav>
+  </div></header>
+  <main id="main" class="converter-main">
+    <a class="back-link" href="../../index.html?category=tool">← 返回工具分类</a>
+    <header class="converter-heading"><div><span class="eyebrow">DOCUMENT CONVERTER</span><h1>Word <span aria-hidden="true">→</span> PDF</h1><p>把文档变成方便阅读与传递的 PDF。</p></div><span class="privacy-badge"><span aria-hidden="true">●</span> 本地处理 · 无需上传</span></header>
+    <div class="converter-layout">
+      <section class="converter-panel" aria-labelledby="upload-heading">
+        <div class="panel-heading"><span class="step-number">1</span><h2 id="upload-heading">选择 Word 文档</h2></div>
+        <div id="drop-zone" class="drop-zone">
+          <svg class="upload-icon" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5H12a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V16L28 5Z"/><path d="M28 5v11h11M24 34V22m-5 5 5-5 5 5"/></svg>
+          <p class="drop-title">将文档拖到这里</p><p class="drop-caption">支持 .docx · 最大 20 MB · 每次一个文件</p>
+          <button id="choose-file" class="primary-button" type="button">选择文档 <span aria-hidden="true">＋</span></button>
+          <input id="file-input" class="visually-hidden" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" tabindex="-1" aria-label="选择 DOCX 文档">
+        </div>
+        <div id="file-info" class="file-info" hidden><span class="file-symbol" aria-hidden="true">W</span><div><strong id="file-name"></strong><span id="file-size"></span></div><button id="clear-file" class="icon-button" type="button" aria-label="移除文档">×</button></div>
+        <p id="status" class="converter-status" role="status" aria-live="polite">选择文档后，即可在右侧查看预览。</p>
+        <div class="export-section"><div class="panel-heading"><span class="step-number">2</span><h2>导出 PDF</h2></div>
+          <button id="export-pdf" class="primary-button export-button" type="button" disabled>导出 PDF <span aria-hidden="true">↓</span></button>
+          <p class="export-help">点击后，在打印窗口选择<strong>“另存为 PDF”</strong>或“Microsoft Print to PDF”。建议关闭页眉页脚，并核对纸张尺寸。</p>
+        </div>
+      </section>
+      <section class="preview-panel" aria-labelledby="preview-heading">
+        <div class="preview-toolbar"><h2 id="preview-heading">文档预览</h2><span id="preview-state">等待选择文档</span></div>
+        <div id="preview-empty" class="preview-empty"><div class="empty-paper" aria-hidden="true"><span>W</span><i></i><i></i><i></i></div><p>你的文档将在这里呈现</p><span>先预览，再保存为 PDF</span></div>
+        <div id="preview-host" hidden></div>
+      </section>
+    </div>
+    <section class="converter-notes" aria-labelledby="notes-heading"><h2 id="notes-heading">使用小提示</h2><ul><li>旧版 <strong>.doc</strong> 文件请先用 Word 或 WPS 另存为 <strong>.docx</strong>。</li><li>浏览器排版可能与 Word 有差异。复杂公式、浮动对象、批注或修订等内容，建议使用原软件导出 PDF。</li><li>文档仅在当前页面内存中处理，移除文档或关闭页面后即清除。手机浏览器的 PDF 保存方式以系统支持为准。</li></ul></section>
+    <noscript><p class="noscript-note">此工具需要 JavaScript 来解析文档，请启用后重新打开页面。</p></noscript>
+  </main>
+  <footer class="site-footer"><span class="footer-brand">我的工具箱</span><span>让日常工作，轻松一点。</span><span class="footer-copyright">© 2026 我的工具箱</span></footer>
+</body>
+</html>
