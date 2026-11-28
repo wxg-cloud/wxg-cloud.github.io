@@ -89,14 +89,21 @@ for (const item of items) {
   const url = item.local ? prefix + item.url : item.url;
   const action = url ? `<a class="primary-button" href="${esc(url)}"${item.local ? '' : ' target="_blank" rel="noopener noreferrer"'}>${esc(item.action || '前往原项目')}${icon('external')}</a>` : '';
   const list = (values, ordered = false) => `<${ordered ? 'ol' : 'ul'} class="${ordered ? 'steps-list' : 'feature-list'}">${values.map(x => `<li>${esc(x)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`;
-  const sections = [
-    { id: 'features', title: '功能用途', html: list(item.features) },
-    { id: 'usage', title: '使用方法', html: list(item.steps, true) },
-    ...(item.example ? [{ id: 'example', title: '使用示例', html: `<div class="example-heading"><span>示例指令</span><button class="copy-button" type="button" data-copy="example-content">${icon('copy')} 复制</button></div><pre class="example-content" id="example-content">${esc(item.example)}</pre>` }] : []),
-    ...(item.installCommand ? [{ id: 'install', title: '安装命令', html: `<div class="example-heading"><span>安装</span><button class="copy-button" type="button" data-copy="install-content">${icon('copy')} 复制</button></div><pre class="example-content" id="install-content"><code>${esc(item.installCommand)}</code></pre>` }] : []),
-    { id: 'environment', title: '适用环境', html: `<p>${esc(item.environment)}</p>` },
-    { id: 'notes', title: '注意事项', html: `<p>${esc(item.notes)}</p>` },
-  ];
+  const sections = item.category === 'ai-benefits'
+    ? [
+      { id: 'benefits', title: '福利内容', html: list(item.features) },
+      { id: 'conditions', title: '领取条件', html: list(item.conditions) },
+      { id: 'validity', title: '有效期', html: `<p>${esc(item.validity)}</p>` },
+      { id: 'deadline', title: '活动截止', html: `<p>${esc(item.deadline)}</p>` },
+    ]
+    : [
+      { id: 'features', title: '功能用途', html: list(item.features) },
+      { id: 'usage', title: '使用方法', html: list(item.steps, true) },
+      ...(item.example ? [{ id: 'example', title: '使用示例', html: `<div class="example-heading"><span>示例指令</span><button class="copy-button" type="button" data-copy="example-content">${icon('copy')} 复制</button></div><pre class="example-content" id="example-content">${esc(item.example)}</pre>` }] : []),
+      ...(item.installCommand ? [{ id: 'install', title: '安装命令', html: `<div class="example-heading"><span>安装</span><button class="copy-button" type="button" data-copy="install-content">${icon('copy')} 复制</button></div><pre class="example-content" id="install-content"><code>${esc(item.installCommand)}</code></pre>` }] : []),
+      { id: 'environment', title: '适用环境', html: `<p>${esc(item.environment)}</p>` },
+      { id: 'notes', title: '注意事项', html: `<p>${esc(item.notes)}</p>` },
+    ];
   const related = items.filter(i => i.slug !== item.slug).sort((a, b) => Number(b.category === item.category) - Number(a.category === item.category)).slice(0, 3);
   const content = `${header(prefix)}<main id="main" class="detail-main">
     <a class="back-link" href="${prefix}index.html" data-back-catalog>${icon('back')}返回工具箱</a>

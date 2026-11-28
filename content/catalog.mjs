@@ -30,4 +30,14 @@ export const items = [
     steps: ['打开模型，等待三维场景加载。', '拖拽场景或使用右侧按钮切换视角。', '使用底部时间轴观察不同阶段的月相。'],
     notes: '模型适合交互演示与教学观察，其中部分运动与数值采用简化表达。',
   },
+  {
+    slug: 'aliyun-bailian-student-coupon', name: '阿里云百炼学生认证领 300 元抵扣券', category: 'ai-benefits', icon: 'gift', color: 'gold',
+    description: '完成学生认证可领取 300 元抵扣券，用于抵扣阿里云百炼相关费用；活动截至 2027 年 3 月 31 日。',
+    tags: ['学生优惠', '大模型', '抵扣券'], keywords: '阿里云 百炼 学生认证 300元 抵扣券 AI福利 高校',
+    url: 'https://www.aliyun.com/activity/hub/student?spm=5176.47234036.J_1111_floating.4.59441d9cahrMwl', action: '立即领取',
+    features: ['领取 300 元抵扣券，可用于抵扣百炼大模型推理、训练和部署费用。'],
+    conditions: ['面向中国高校学生，活动说明包含港澳台地区高校学生。', '需完成阿里云账号实名认证和学生认证，领取资格以阿里云页面审核结果为准。', '每人每 12 个月限领 1 张，已领取过的账号不可重复领取。'],
+    validity: '抵扣券自领取之日起 1 年有效；具体适用范围以订单页面为准。',
+    deadline: '活动截止时间为 2027 年 3 月 31 日。',
+  },
 ];
