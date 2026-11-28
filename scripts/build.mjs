@@ -1,8 +1,9 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { categories, items } from '../content/catalog.mjs';
 import { icon } from './icons.mjs';
+import { site } from '../content/site.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const esc = (value = '') => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -31,12 +32,14 @@ function sharedUi() {
   </dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
 
-function document(title, description, body, prefix = './') {
+function document(title, description, body, prefix = './', pagePath = null) {
   return `<!DOCTYPE html>
 <html lang="zh-CN"><head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark"><meta name="description" content="${esc(description)}">
   <meta name="theme-color" content="#f6f7f3"><title>${esc(title)}</title>
+  ${pagePath === null ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(site.origin + pagePath)}">`}
+${pagePath === '/' ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">` : ''}
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg">
   <script src="${prefix}assets/theme.js"></script><link rel="stylesheet" href="${prefix}assets/style.css">
   <script src="${prefix}assets/app.js" defer></script>
@@ -82,7 +85,7 @@ const home = `${header('./', true)}<main id="main" class="home-main">
   <section class="empty-state" id="empty-state" hidden><span class="empty-icon">${icon('search')}</span><h2>没有找到匹配的内容</h2><p>试试其他关键词，或清除当前筛选。</p><button class="secondary-button" id="reset-filters" type="button">清除筛选 ${icon('arrow')}</button></section>
   <noscript><p class="noscript-note">全部内容已列出。启用 JavaScript 后可使用搜索与分类筛选。</p></noscript>
 </main>${footer()}${sharedUi()}`;
-await writeFile(resolve(root, 'index.html'), document('我的工具箱', `${categoryList}，按用途查找并查看使用方法。`, home));
+await writeFile(resolve(root, 'index.html'), document('我的工具箱', `${categoryList}，按用途查找并查看使用方法。`, home, './', '/'));
 
 for (const item of items) {
   const prefix = '../../';
@@ -115,10 +118,36 @@ for (const item of items) {
   </main>${footer()}${sharedUi()}`;
   const folder = resolve(root, 'items', item.slug);
   await mkdir(folder, { recursive: true });
-  await writeFile(resolve(folder, 'index.html'), document(`${item.name} · 我的工具箱`, item.description, content, prefix));
+  await writeFile(resolve(folder, 'index.html'), document(`${item.name} · 我的工具箱`, item.description, content, prefix, `/items/${item.slug}/`));
 }
 
 const notFound = `${header('./')}<main id="main" class="not-found"><span class="error-code">404</span><h1>这个页面暂时找不到了</h1><p>可以回到工具箱，继续寻找需要的内容。</p><a class="primary-button" href="/">${icon('back')}返回工具箱</a></main>${footer()}${sharedUi()}`;
 // 404 可由任意深度的 URL 返回，使用站点根路径加载资源。
 await writeFile(resolve(root, '404.html'), document('页面未找到 · 我的工具箱', '返回工具箱继续浏览。', notFound.replaceAll('href="./index.html"', 'href="/"'), '/'));
 console.log(`Built index.html, ${items.length} detail pages and 404.html.`);
+
+// 本地工具有独立源码，只更新受标记保护的搜索元信息。
+const localItems = items.filter(item => item.local);
+for (const item of localItems) {
+  const file = resolve(root, item.url, 'index.html');
+  let html = await readFile(file, 'utf8');
+  const eol = html.includes('\r\n') ? '\r\n' : '\n';
+  // 先移除旧区块，以便重复构建或修改域名时保持结果一致。
+  html = html.replace(/  <!-- toolbox-seo:start -->[\s\S]*?  <!-- toolbox-seo:end -->\r?\n?/g, '');
+  const block = [
+    '  <!-- toolbox-seo:start -->',
+    `  <link rel="canonical" href="${esc(new URL(item.url, site.origin + '/').href)}">`,
+    ...(!/<meta\s+name=["']description["']/i.test(html) ? [`  <meta name="description" content="${esc(item.description)}">`] : []),
+    '  <!-- toolbox-seo:end -->',
+  ];
+  html = html.replace('</head>', block.join(eol) + eol + '</head>');
+  await writeFile(file, html);
+}
+const paths = ['/', ...items.map(item => `/items/${item.slug}/`), ...new Set(localItems.map(item => '/' + item.url))];
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
+  + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + paths.map(path => `  <url><loc>${esc(site.origin + path)}</loc></url>`).join('\n')
+  + '\n</urlset>\n';
+await writeFile(resolve(root, 'sitemap.xml'), sitemap);
+await writeFile(resolve(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+console.log(`Built sitemap.xml (${paths.length} URLs), robots.txt and Google verification.`);

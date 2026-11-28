@@ -3,6 +3,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { categories, items } from '../content/catalog.mjs';
+import { site } from '../content/site.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const files = ['index.html', '404.html', 'demos/word-to-pdf/index.html', ...items.map(item => `items/${item.slug}/index.html`)];
@@ -36,4 +37,28 @@ assert.deepEqual(detailFolders, items.map(item => item.slug).sort(), 'Stale deta
 assert(!home.includes('示例'), 'Homepage must not contain demo notices');
 const archived = await readFile(resolve(root, 'demos/earth-moon/index.html'), 'utf8');
 assert(archived.includes('Three.js 地月系三维交互模型'), 'Original page was not retained');
+const cname = (await readFile(resolve(root, 'CNAME'), 'utf8')).trim();
+assert.equal(new URL(site.origin).hostname, cname, 'Canonical host must match CNAME');
+assert.equal((home.match(/name="google-site-verification"/g) || []).length, 1, 'Exactly one Google verification tag required');
+assert(home.includes(`name="google-site-verification" content="${site.googleVerification}"`), 'Google verification token mismatch');
+const expectedPaths = ['/', ...items.map(item => `/items/${item.slug}/`), ...new Set(items.filter(item => item.local).map(item => '/' + item.url))];
+const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
+assert(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'), 'Sitemap XML declaration missing');
+assert(sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'), 'Sitemap namespace missing');
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+assert.deepEqual(locations, expectedPaths.map(path => site.origin + path), 'Sitemap must list current pages without query variants or 404');
+for (const path of expectedPaths) {
+  const file = resolve(root, '.' + path, 'index.html');
+  const html = await readFile(file, 'utf8');
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1, `${path}: exactly one canonical URL required`);
+  assert(html.includes(`rel="canonical" href="${site.origin + path}"`), `${path}: incorrect canonical URL`);
+  assert.equal((html.match(/name="description"/g) || []).length, 1, `${path}: exactly one description required`);
+  assert(!/name="robots" content="[^"]*noindex/.test(html), `${path}: indexable page blocked`);
+}
+const errorPage = await readFile(resolve(root, '404.html'), 'utf8');
+assert(errorPage.includes('name="robots" content="noindex"'), '404 must not be indexed');
+assert(!errorPage.includes('rel="canonical"'), '404 must not advertise a canonical page');
+const robots = await readFile(resolve(root, 'robots.txt'), 'utf8');
+assert.equal(robots, `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
 console.log(`Checked ${files.length} pages, ${links} local links, all categories and the retained model.`);
+console.log(`Checked Google verification and SEO metadata for ${expectedPaths.length} sitemap URLs.`);

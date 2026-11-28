@@ -50,6 +50,12 @@ node scripts/serve.mjs
 
 更新 `main` 分支并使用仓库既有 Pages 配置发布即可。原地月模型仍依赖外部 CDN，新的工具箱页面不加载第三方字体、脚本或图片。
 
+## 搜索引擎
+
+`content/site.mjs` 保存正式域名与 Google Search Console 验证标记。构建时自动为首页、条目详情和本地工具设置规范网址，为首页加入 Google HTML 验证标记，并生成 `sitemap.xml` 与 `robots.txt`。404 页面使用 `noindex`，不列入站点地图。筛选、搜索和排序参数统一指向无参数的首页规范网址。
+
+上线后，在 Search Console 的 `https://wxg.loc.cc/` 网址前缀资源中点击「验证」，然后提交 `https://wxg.loc.cc/sitemap.xml`。验证标记需要长期保留。新增条目并重新构建后，站点地图自动更新；已存在的工具源码只更新标记区块内的搜索元信息。
+
 ## Word 转 PDF
 
 「工具」分类已收录 Word 转 PDF，页面位于 `demos/word-to-pdf/`。支持拖入或选择单个 `.docx`（最大 20 MB），本地预览后点击「导出 PDF」，在浏览器打印窗口选择「另存为 PDF」或「Microsoft Print to PDF」。建议关闭打印页眉页脚，核对纸张尺寸与分页。
