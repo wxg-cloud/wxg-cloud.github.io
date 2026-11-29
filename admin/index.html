@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+  <meta name="color-scheme" content="light dark">
+  <title>内容管理 · 我的工具箱</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./admin.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <header class="admin-header">
+    <a class="brand" href="../"><span class="brand-mark" data-icon="toolbox"></span><span class="brand-name">我的工具箱<span class="brand-caption">CONTENT STUDIO</span></span></a>
+    <div class="admin-header-actions"><span class="connection-badge" id="connection-state">尚未连接</span><a href="../" target="_blank" rel="noopener noreferrer">查看网站 <span data-icon="external"></span></a><button class="icon-button" id="theme-toggle" aria-label="切换深浅色" type="button" data-icon="sun"></button></div>
+  </header>
+  <main id="main" class="admin-main">
+    <div class="page-heading"><div><span class="eyebrow">管理你的内容</span><h1>内容管理</h1><p>把好用的工具和资源，整理给更多人。</p></div><div class="heading-actions" id="workspace-actions" hidden><button class="secondary-button" id="reload" type="button">重新载入</button><button class="primary-button" id="save" type="button"><span data-icon="check"></span><span id="save-label">保存全部修改</span></button></div></div>
+    <div id="status" class="status-message" role="status" aria-live="polite">正在检查本地管理服务…</div>
+    <section id="connect-panel" class="panel connect-panel" aria-labelledby="connect-title" hidden>
+      <div><span class="eyebrow">连接内容仓库</span><h2 id="connect-title">开始管理你的网站</h2><p>线上管理会将内容与生成的页面一起提交到 GitHub，随后由网站原有的发布流程更新。</p></div>
+      <form id="connect-form" class="connect-form">
+        <label>GitHub 仓库<input id="repo" value="wxg-cloud/wxg-cloud.github.io" required pattern="[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+" autocomplete="off"><span>格式：用户名 / 仓库名（不含空格）</span></label>
+        <label>发布分支<input id="branch" value="main" required autocomplete="off"></label>
+        <label class="full-width">GitHub 访问令牌<input id="token" type="password" required autocomplete="off" spellcheck="false" placeholder="仅在当前页面内存中使用"><span>创建仅限此仓库的 Fine-grained token，将 Contents 设为 Read and write。令牌不会写入文件或浏览器存储。</span></label>
+        <div class="connect-footer full-width"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建访问令牌 ↗</a><button class="primary-button" type="submit" id="connect">连接 GitHub <span data-icon="arrow"></span></button></div>
+      </form>
+      <details class="local-help"><summary>想先在本机编辑？</summary><p>在项目目录运行 <code>node scripts/serve.mjs</code>，打开 <a href="http://127.0.0.1:4173/admin/">http://127.0.0.1:4173/admin/</a>。本地保存会立即生成页面；上线时再提交到 GitHub。</p></details>
+    </section>
+    <section id="workspace" hidden>
+      <div class="workspace-meta"><span id="save-state">内容已同步</span><div><button id="export" type="button">导出备份</button><label class="import-label" for="import">导入内容<input class="visually-hidden" id="import" type="file" accept="application/json,.json"></label><button id="disconnect" type="button" hidden>断开连接</button></div></div>
+      <div id="draft-notice" class="draft-notice" hidden><span>发现这个仓库上次未保存的草稿。</span><button id="restore-draft" type="button">恢复草稿</button><button id="discard-draft" type="button">丢弃</button></div>
+      <div class="workspace-grid">
+        <aside class="panel catalog-panel" aria-label="内容列表">
+          <div class="catalog-heading"><h2>全部内容 <span id="item-count">0</span></h2><button id="add" class="add-button" type="button">＋ 新增</button></div>
+          <label class="catalog-search"><span data-icon="search"></span><input id="filter" type="search" aria-label="搜索管理内容" placeholder="搜索名称或分类…"></label>
+          <div id="item-list" class="item-list"></div>
+          <p class="catalog-tip">列表顺序就是首页的默认顺序。</p>
+        </aside>
+        <section class="panel editor-panel" aria-labelledby="editor-title">
+          <div id="editor-empty" class="editor-empty"><span data-icon="layers"></span><h2>从一项内容开始</h2><p>选择左侧内容进行编辑，或点击「新增」。</p></div>
+          <div id="editor" hidden>
+            <div class="editor-heading"><div><span class="eyebrow" id="editor-category">内容编辑</span><h2 id="editor-title">编辑内容</h2></div><span class="tool-icon" id="editor-icon"></span></div>
+            <form id="item-form" class="item-form">
+              <fieldset><legend>基本信息</legend><div class="field-grid">
+                <label>名称 <span class="required">*</span><input name="name" required maxlength="120" placeholder="例如：我的实用工具"></label>
+                <label>页面地址 <span class="required">*</span><input name="slug" required maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="例如：my-useful-tool" spellcheck="false"><span>小写英文、数字和短横线；修改后旧地址会失效。</span></label>
+                <label class="full-width">一句话简介 <span class="required">*</span><textarea name="description" rows="2" maxlength="500" required placeholder="介绍它能解决什么问题"></textarea></label>
+                <label>内容分类<select name="category" id="category"></select></label>
+                <label>图标<select name="icon" id="icon"></select></label>
+                <label>图标颜色<select name="color" id="color"></select></label>
+                <label>标签<input name="tags" placeholder="用逗号分隔，例如：办公, 效率"><span>最多 12 个，每个最多 60 字。</span></label>
+                <label class="full-width">搜索关键词<input name="keywords" maxlength="1000" placeholder="补充用户可能搜索的词"></label>
+              </div></fieldset>
+              <fieldset><legend>访问入口</legend><div class="field-grid">
+                <label>入口类型<select name="local" id="local"><option value="false">外部 HTTPS 链接</option><option value="true">已有站内工具</option></select></label>
+                <label>按钮文字<input name="action" maxlength="80" placeholder="例如：立即使用、前往官网"></label>
+                <label class="full-width">入口链接<input name="url" maxlength="2000" placeholder="https://…（可留空）" list="local-pages"><span id="url-hint">填写完整的 HTTPS 链接，留空则不显示入口按钮。</span><datalist id="local-pages"></datalist></label>
+              </div></fieldset>
+              <fieldset class="detail-blocks"><legend>详情内容 · 自由编辑</legend>
+                <p class="section-help">下面的区块都不是必填。标题可改名或留空；正文留空时，网页不会显示该区块。还可以添加自己的栏目。</p>
+                <div id="section-list"></div>
+                <div class="section-add"><label>添加什么内容？<select id="section-template" aria-label="选择内容区块模板"><option value="custom">自定义空白区块</option></select></label><button id="add-section" class="secondary-button" type="button">＋ 添加内容区块</button></div>
+              </fieldset>
+            </form>
+            <div class="editor-footer"><div><button class="secondary-button" id="move-up" type="button">↑ 上移</button><button class="secondary-button" id="move-down" type="button">↓ 下移</button><button class="secondary-button" id="duplicate" type="button">复制新增</button></div><div><button class="danger-button" id="delete" type="button">删除此项</button><button class="primary-button" id="save-bottom" type="button">保存全部修改</button></div></div>
+          </div>
+        </section>
+      </div>
+      <p class="workspace-note" id="mode-note"></p>
+    </section>
+    <noscript><p>内容管理需要 JavaScript，请启用后刷新。</p></noscript>
+  </main>
+</body>
+</html>

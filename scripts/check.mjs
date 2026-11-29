@@ -6,7 +6,7 @@ import { categories, items } from '../content/catalog.mjs';
 import { site } from '../content/site.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const files = ['index.html', '404.html', 'demos/word-to-pdf/index.html', ...items.map(item => `items/${item.slug}/index.html`)];
+const files = ['index.html', '404.html', 'demos/word-to-pdf/index.html', 'admin/index.html', ...items.map(item => `items/${item.slug}/index.html`)];
 let links = 0;
 for (const file of files) {
   const html = await readFile(resolve(root, file), 'utf8');
@@ -59,6 +59,9 @@ const errorPage = await readFile(resolve(root, '404.html'), 'utf8');
 assert(errorPage.includes('name="robots" content="noindex"'), '404 must not be indexed');
 assert(!errorPage.includes('rel="canonical"'), '404 must not advertise a canonical page');
 const robots = await readFile(resolve(root, 'robots.txt'), 'utf8');
-assert.equal(robots, `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+assert.equal(robots, `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+const admin = await readFile(resolve(root, 'admin/index.html'), 'utf8');
+assert(admin.includes('name="robots" content="noindex, nofollow"'), 'Admin must not be indexed');
+assert(admin.includes('Content-Security-Policy'), 'Admin must have a content security policy');
 console.log(`Checked ${files.length} pages, ${links} local links, all categories and the retained model.`);
 console.log(`Checked Google verification and SEO metadata for ${expectedPaths.length} sitemap URLs.`);

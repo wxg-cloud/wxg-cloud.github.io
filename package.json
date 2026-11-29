@@ -5,8 +5,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
+    "admin": "node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
-    "test:word-layout": "node scripts/test-word-layout.mjs"
+    "test:word-layout": "node scripts/test-word-layout.mjs",
+    "test:admin": "node --test scripts/test-admin.mjs"
   },
   "engines": { "node": ">=18" }
 }
