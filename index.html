@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0052)https://aaffffffffff123-lang.github.io/block-puzzle/ -->
 <html lang="zh-Hans"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 
@@ -15,18 +14,10 @@ document.addEventListener('gesturechange', e => e.preventDefault(), {capture:tru
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title data-i18n="game.title">方块拼图</title>
 <meta name="description" content="">
-<link rel="icon" type="image/png" sizes="64x64" href="https://aaffffffffff123-lang.github.io/block-puzzle/favicon.png?v=1">
-<link rel="apple-touch-icon" sizes="180x180" href="https://aaffffffffff123-lang.github.io/block-puzzle/apple-touch-icon.png?v=1">
 <meta property="og:type" content="website">
 <meta property="og:title" data-i18n-content="game.title" content="方块拼图">
 <meta property="og:description" content="">
-<meta property="og:url" content="https://aaffffffffff123-lang.github.io/block-puzzle/">
-<meta property="og:image" content="https://aaffffffffff123-lang.github.io/block-puzzle/og.png?v=1">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" data-i18n-content="game.title" content="方块拼图">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://aaffffffffff123-lang.github.io/block-puzzle/og.png?v=1">
+<meta property="og:url" content="https://wxg.loc.cc/">
 <style>
 :root{
   --ink:#3a2c22; --ink2:#6f5a49; --paper:#fffaf1; --bar:#fff6e8; --line:#ecdcc4;
@@ -120,7 +111,6 @@ body.inBin .hint-slot>[data-i18n="hint.fill"],body:not(.inBin) .hint-slot>[data-
 #skipKiln[hidden]{display:none}
 /* Isolate the changing controls from the game and the static artwork during a bin clear. */
 body.inBin :is(#undoBtn,#redoBtn), body.inBin footer>*{will-change:opacity}
-body.inBin #arcadeFace{transform:translateZ(0)}
 body.cinema footer>*{visibility:hidden}
 #pauseDlg .card{max-height:94dvh;overflow:auto;overscroll-behavior:contain}
 @media(max-height:520px){
@@ -153,9 +143,6 @@ body.cinema footer>*{visibility:hidden}
 .card .levels button:active{transform:translateY(2px);box-shadow:none}
 .card .levels button.here{background:#fff2c9;border-color:#f2b84b;box-shadow:0 2px 0 #f2b84b}
 nav button.nudge{animation:nudge .9s ease-in-out infinite;border-color:#ff8a5c;color:#c2452c;box-shadow:0 2px 0 #ff8a5c}
-#arcadeFace{position:absolute;z-index:11;left:calc(6px + env(safe-area-inset-left));bottom:6px;display:block;width:38px;height:38px;padding:6px;line-height:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#arcadeFace svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(1px 2px 1.5px rgba(0,0,0,.35))}
-#arcadeFace:active svg{transform:scale(.88)}
 #reload{white-space:nowrap;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:none;z-index:20;
   background:#fff;border:2px solid #f2b84b;border-radius:16px;padding:16px 22px;font-weight:800;font-size:17px;box-shadow:0 10px 30px #0002}
 @media (max-width:560px){
@@ -470,16 +457,6 @@ body.inBin #count small,body.inBin #saved small{color:var(--worldMuted)}
 <section id="stage"><canvas id="scene" tabindex="-1" width="1910" height="772"></canvas>
 <div class="worldLabel" id="worldArrival" role="status" aria-live="polite"><svg class="block-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#markHome" xlink:href="#markHome"></use></svg><svg class="bin-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#markBin" xlink:href="#markBin"></use></svg><span><span class="place"><span data-i18n="game.title">方块拼图</span> · </span><span id="arrivalLevel"></span></span></div>
 <div id="fade"></div><button id="skipKiln" type="button" hidden="" data-i18n="bin.skip">跳过</button>
-<a id="arcadeFace" href="https://aaffffffffff123-lang.github.io/arcade/" target="_top" data-i18n-aria-label="arcade" aria-label="Hyeomgyu 游戏厅">
-  <svg viewBox="0 0 48 48" aria-hidden="true">
-    <path d="M24.00 2.84 C27.19 2.93 30.48 3.49 33.44 4.70 C36.39 5.91 39.79 7.65 41.72 10.08 C43.64 12.51 44.41 16.18 44.97 19.28 C45.53 22.39 45.73 25.72 45.08 28.74 C44.42 31.76 43.07 35.11 41.06 37.40 C39.05 39.69 35.87 41.15 33.03 42.47 C30.19 43.79 27.09 45.14 24.00 45.31 C20.91 45.47 17.40 44.72 14.49 43.46 C11.58 42.19 8.30 40.21 6.54 37.72 C4.78 35.22 4.45 31.57 3.93 28.51 C3.41 25.45 2.76 22.23 3.42 19.37 C4.08 16.52 6.10 13.90 7.91 11.36 C9.72 8.82 11.61 5.56 14.29 4.14 C16.97 2.72 20.81 2.75 24.00 2.84 Z" fill="#221D1F"></path>
-    <g stroke="#EFF1EC" stroke-width="2.2" stroke-linecap="round" fill="none">
-      <path d="M13.2 8.4V17.9"></path><path d="M20.4 6.2V16.6"></path><path d="M27.6 6.2V16.6"></path><path d="M34.6 8.8V18.3"></path>
-    </g>
-    <g fill="#EFF1EC"><ellipse cx="18.1" cy="25.2" rx="2" ry="2.3"></ellipse><ellipse cx="29.9" cy="25.2" rx="2" ry="2.3"></ellipse></g>
-    <path d="M19.9 32.3a4.6 4.6 0 0 0 8.2 0" fill="none" stroke="#EFF1EC" stroke-width="2.3" stroke-linecap="round"></path>
-  </svg>
-</a>
 <button id="fold" type="button" data-i18n-aria-label="paper.go" hidden="" aria-label="前往乌托邦">
  <svg viewBox="0 0 174 133" focusable="false" aria-hidden="true">
   <defs>
@@ -8896,11 +8873,6 @@ function openRedo() {
 $('#redoBtn').addEventListener('click', () => { SND.unlock(); SND.ui(); openRedo(); });
 $('#redoYes').addEventListener('click', () => { SND.ui(); restartLevel(); });
 $('#redoNo').addEventListener('click', () => { resumeGame(); SND.ui(); });
-// 혐규오락실: leave in place from the title, open a new tab once a level is going so it is not lost
-$('#arcadeFace').addEventListener('click', () => {
-  const f = $('#arcadeFace');
-  if (G.mode === 'title') { f.target = '_top'; f.removeAttribute('rel'); } else { f.target = '_blank'; f.rel = 'noopener'; }
-});
 $('#nextBtn').addEventListener('click', () => { SND.unlock(); SND.ui(); nextLevel(); });
 document.addEventListener('keydown', e => { if (PaperDoor.inside) { if(e.key==='Escape') PaperDoor.out(); return; } if (e.key === 'Escape') { if ($('#pickDlg').classList.contains('open')) closePicker(); else if (G.paused) resumeGame(); else pauseGame(); } });
 
