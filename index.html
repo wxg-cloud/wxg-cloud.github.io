@@ -2794,10 +2794,11 @@ function findHint(preferred) {
   if (out) return { kind: 'remove', p: out };
   if (plan) return plan;
   const allU = ps.map(unitOf);
-  for (let c = 0; c <= G.cutsLeft; c++) {
+  const maxCuts = Number.isFinite(G.cutsLeft) ? G.cutsLeft : allU.length;
+  for (let c = 0; c <= maxCuts; c++) {
     const r = solveTiling(n, null, allU, c, 90000);
     if (r.ok) { const ok = new Set(r.sol.filter(e => e.cut === undefined && ps[e.ui].pos && ps[e.ui].pos.x === e.x && ps[e.ui].pos.y === e.y).map(e => ps[e.ui])); const w = ps.find(p => p.pos && !ok.has(p)); if (w) return { kind: 'remove', p: w }; }
-    if (c === G.cutsLeft && (r.aborted || r.ok)) return { kind: 'unknown' };
+    if (c === maxCuts && (r.aborted || r.ok)) return { kind: 'unknown' };
   }
   return { kind: 'stuck' };
 }
@@ -3200,7 +3201,7 @@ function setupLevel(L, cast = null) {
   G.level = L;
   cast = cast || createLevelCast(L);
   G.spec = cast.spec; G.N = cast.n; G.plan = cast.plan; G.pieces = cast.pieces;
-  G.cutsTotal = G.cutsLeft = cast.cuts;
+  G.cutsTotal = G.cutsLeft = Infinity; // scissors are unlimited
   G.rackOrder = G.pieces.slice();
   for (const p of G.pieces) {
     if (p.m) scene.add(p.m.shadow, p.m.root);
@@ -4153,7 +4154,7 @@ function cutScale(p) { return clamp(Math.min(1, (INSET - 0.3) / Math.max(p.w, p.
 function cutUI() {
   const b = $('#cutBtn'); if (!b) return;
   b.hidden = !G.cutsTotal;
-  const count = G.cutsLeft;
+  const count = Number.isFinite(G.cutsLeft) ? G.cutsLeft : '∞';
   b.dataset.left = count;
   gameText.bind($('#cutN'), 'cutsLeft', { count });
   gameText.bind(b, 'cutLabel', { count }, 'aria-label');
