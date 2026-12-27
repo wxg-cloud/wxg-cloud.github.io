@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" fill="none">
+  <defs>
+    <radialGradient id="world" cx=".3" cy=".2" r=".86"><stop stop-color="#71f4d7"/><stop offset=".65" stop-color="#1cbcb3"/><stop offset="1" stop-color="#08858e"/></radialGradient>
+    <linearGradient id="wing" x2=".5" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c6edff"/></linearGradient>
+    <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+    <path id="spark" d="M0-12Q1-1 11 0 1 1 0 12-1 1-11 0-1-1 0-12Z"/>
+  </defs>
+  <ellipse cx="236" cy="204" rx="80" ry="8" fill="#008b83" opacity=".28" filter="url(#blur)"/>
+  <g transform="rotate(-18 235 121)" stroke="#fff" stroke-width="1.5">
+    <ellipse cx="235" cy="121" rx="171" ry="54" opacity=".75" stroke-dasharray="6 6"/>
+    <ellipse cx="235" cy="121" rx="140" ry="42" opacity=".7"/>
+  </g>
+  <g fill="#fff"><use href="#spark" transform="translate(113 88) scale(1.3)"/><use href="#spark" transform="translate(364 162)"/><circle cx="148" cy="55" r="4"/><circle cx="394" cy="107" r="4"/></g>
+  <use href="#spark" transform="translate(276 39) scale(.8)" fill="#2cc9af"/>
+  <g transform="rotate(22 223 120)">
+    <circle cx="223" cy="120" r="77" fill="url(#world)" stroke="#b2fff1" stroke-width="2"/>
+    <g stroke="#c5fff5" stroke-width="3" opacity=".63">
+      <ellipse cx="223" cy="120" rx="41" ry="76"/>
+      <path d="M147 120h152m-76-76v152M158 81q65 23 130 0M158 159q65-23 130 0"/>
+    </g>
+  </g>
+  <path d="M96 165c-7 56 133 6 206-33" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="116" cy="180" r="8" fill="#ffb449"/><circle cx="114" cy="177" r="3" fill="#ffe29c"/>
+  <g stroke-linejoin="round" stroke-width="5">
+    <path d="m203 109 128-48-35 107-44-26-19 17-3-35Z" fill="#137689" stroke="#137689" opacity=".4"/>
+    <path d="m199 100 132-48-92 65Z" fill="white" stroke="white"/>
+    <path d="m239 117 92-65-85 96Z" fill="#7cbde7" stroke="#7cbde7"/>
+    <path d="m246 148 7-27 15 10Z" fill="#4079b2" stroke="#4079b2"/>
+    <path d="m253 121 78-69-33 104Z" fill="url(#wing)" stroke="#effaff"/>
+  </g>
+</svg>

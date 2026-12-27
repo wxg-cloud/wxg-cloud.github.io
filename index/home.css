@@ -36,8 +36,10 @@ nav[hidden] { display: none; }
   box-shadow: 0 1px 3px #152e5610, 0 10px 28px #152e5609;
   transition: transform .2s, box-shadow .2s;
 }
+.flclash { --accent: #087369; --tint: #e5faf4; }
 .game { --accent: #b34c22; --tint: #fff1e9; }
 .cover { display: grid; place-items: center; background: linear-gradient(125deg, #e4f3ff, #c2d6ff); aspect-ratio: 2 / 1; }
+.flclash .cover { background: linear-gradient(125deg, #e1fbf2, #b3ede5); }
 .game .cover { background: linear-gradient(125deg, #fff1d8, #ffdbca); }
 .cover img { display: block; width: 100%; }
 .info { padding: 26px 30px 30px; position: relative; }
