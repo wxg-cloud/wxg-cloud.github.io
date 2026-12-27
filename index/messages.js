@@ -2,6 +2,7 @@
 const blockPuzzleMessages = {
   "ko": {
     "game.title": "블록 퍼즐",
+    "home": "← 홈으로",
     "settings.effects": "연출 모드",
     "settings.classic": "이전 버전",
     "settings.current": "현재 버전",
@@ -72,6 +73,7 @@ const blockPuzzleMessages = {
   },
   "ja": {
     "game.title": "ブロックパズル",
+    "home": "← ホームに戻る",
     "settings.effects": "演出モード",
     "settings.classic": "旧版",
     "settings.current": "新版",
@@ -142,6 +144,7 @@ const blockPuzzleMessages = {
   },
   "en": {
     "game.title": "Block Puzzle",
+    "home": "← Back to home",
     "settings.effects": "Visual style",
     "settings.classic": "Classic",
     "settings.current": "Current",
@@ -212,6 +215,7 @@ const blockPuzzleMessages = {
   },
   "zh-Hans": {
     "game.title": "方块拼图",
+    "home": "← 返回导航",
     "settings.effects": "演出模式",
     "settings.classic": "旧版",
     "settings.current": "新版",
@@ -282,6 +286,7 @@ const blockPuzzleMessages = {
   },
   "zh-Hant": {
     "game.title": "方塊拼圖",
+    "home": "← 返回導覽",
     "settings.effects": "演出模式",
     "settings.classic": "舊版",
     "settings.current": "新版",
