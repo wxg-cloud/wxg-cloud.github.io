@@ -37,8 +37,10 @@ nav[hidden] { display: none; }
   transition: transform .2s, box-shadow .2s;
 }
 .flclash { --accent: #087369; --tint: #e5faf4; }
+.hibit { --accent: #b74a18; --tint: #fff1e6; }
 .cover { display: grid; place-items: center; background: linear-gradient(125deg, #e4f3ff, #c2d6ff); aspect-ratio: 2 / 1; }
 .flclash .cover { background: linear-gradient(125deg, #e1fbf2, #b3ede5); }
+.hibit .cover { background: linear-gradient(125deg, #fff2d8, #ffdac6); }
 .cover img { display: block; width: 100%; }
 .info { padding: 20px 22px 23px; position: relative; }
 .category { display: flex; align-items: center; gap: 9px; color: var(--accent); font-size: 14px; font-weight: 600; line-height: 20px; }

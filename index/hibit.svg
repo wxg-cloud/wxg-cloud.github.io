@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" fill="none">
+  <defs>
+    <linearGradient id="lid" x2=".4" y2="1"><stop stop-color="#ffe694"/><stop offset="1" stop-color="#ffb33e"/></linearGradient>
+    <linearGradient id="left" x2=".2" y2="1"><stop stop-color="#ffc052"/><stop offset="1" stop-color="#ff9035"/></linearGradient>
+    <linearGradient id="right" x2=".3" y2="1"><stop stop-color="#fa9336"/><stop offset="1" stop-color="#ed5b23"/></linearGradient>
+    <linearGradient id="badge" x2=".3" y2="1"><stop stop-color="#ff8171"/><stop offset="1" stop-color="#eb3839"/></linearGradient>
+    <filter id="blur" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="8"/></filter>
+    <path id="spark" d="M0-12Q1-1 11 0 1 1 0 12-1 1-11 0-1-1 0-12Z"/>
+  </defs>
+  <circle cx="240" cy="120" r="102" fill="#fff" opacity=".32"/>
+  <circle cx="240" cy="120" r="112" stroke="#fff" opacity=".8" stroke-width="1.6" stroke-dasharray="5 7"/>
+  <g fill="white"><use href="#spark" transform="translate(114 92) scale(1.4)"/><use href="#spark" transform="translate(369 144)"/><circle cx="141" cy="173" r="4"/><circle cx="389" cy="95" r="4"/></g>
+  <g fill="#ff9945"><use href="#spark" transform="translate(327 49) scale(.9)"/><circle cx="114" cy="149" r="7"/></g>
+  <ellipse cx="243" cy="194" rx="87" ry="13" fill="#e77e30" opacity=".35" filter="url(#blur)"/>
+  <g stroke-linejoin="round" stroke-width="7">
+    <path d="m158 78 75-37 77 35-75 38Z" fill="url(#lid)" stroke="#ffbe53"/>
+    <path d="m158 78 77 36v79l-77-37Z" fill="url(#left)" stroke="#ffa138"/>
+    <path d="m235 114 75-38v81l-75 36Z" fill="url(#right)" stroke="#f57f29"/>
+  </g>
+  <path d="m157 77 78 37 76-39m-76 39v79" stroke="#ffdf92" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m187 59 21-10 79 36-21 11Z" fill="#fff1c8"/>
+  <path d="m266 96 21-11v28l-21 11Z" fill="#ffd297"/>
+  <g transform="translate(171 125) skewY(25)"><rect width="39" height="24" rx="4" fill="#fff7df"/><path d="M7 8h25M7 15h14" stroke="#d78935" stroke-width="3" stroke-linecap="round"/></g>
+  <g transform="translate(300 158)">
+    <circle cy="5" r="36" fill="#ce3828"/>
+    <circle r="36" fill="url(#badge)" stroke="#fff3e5" stroke-width="4"/>
+    <path d="M-16 0h32" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>
