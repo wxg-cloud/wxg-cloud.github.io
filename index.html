@@ -31,6 +31,7 @@
     <nav class="subcategories" aria-label="GitHub 次分类" hidden>
       <a href="#github">全部</a>
       <a href="#github/software">软件</a>
+      <a href="#github/activation">激活代码</a>
     </nav>
     <div class="cards">
       <a class="card" data-category="github" data-subcategory="software" href="https://github.com/NORMAL-EX/LetRecovery" target="_blank" rel="noopener noreferrer">
@@ -69,13 +70,23 @@
           <span class="action" aria-label="在新标签页打开"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
         </div>
       </a>
+      <a class="card activation" data-category="github" data-subcategory="activation" href="https://github.com/hanmaoye/IDM-Activation-Script" target="_blank" rel="noopener noreferrer">
+        <div class="cover"><img src="./index/activation.svg" alt=""></div>
+        <div class="info">
+          <div class="category">GitHub <span>›</span> 激活代码</div>
+          <h2>IDM 激活脚本</h2>
+          <p>IDM Activation Script 项目仓库</p>
+          <span class="action" aria-label="在新标签页打开"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </div>
+      </a>
     </div>
   </main>
   <script>
     const now = new Date();
     document.querySelector('time').textContent = now.toLocaleDateString('zh-CN', {dateStyle: 'full'});
     const tabs = document.querySelectorAll('.heading nav a');
-    const softwareNav = document.querySelector('.subcategories');
+    const subcategoryNav = document.querySelector('.subcategories');
+    const subcategoryLinks = subcategoryNav.querySelectorAll('a');
     const cards = document.querySelectorAll('[data-category]');
 
     function selectTab(links, hash) {
@@ -88,13 +99,14 @@
     function filterCards() {
       const [category, subcategory] = location.hash.slice(1).split('/');
       const active = Array.from(tabs).find(tab => tab.hash === '#' + category) || tabs[0];
-      const showSoftware = category === 'github' && subcategory === 'software';
+      const showSubcategory = category === 'github' && !!subcategory
+        && Array.from(subcategoryLinks).some(link => link.hash === location.hash);
       selectTab(tabs, active.hash);
-      softwareNav.hidden = category !== 'github';
-      selectTab(softwareNav.querySelectorAll('a'), showSoftware ? '#github/software' : '#github');
+      subcategoryNav.hidden = category !== 'github';
+      selectTab(subcategoryLinks, showSubcategory ? location.hash : '#github');
       for (const card of cards) {
         card.hidden = (active.hash !== '#all' && card.dataset.category !== category)
-          || (showSoftware && card.dataset.subcategory !== subcategory);
+          || (showSubcategory && card.dataset.subcategory !== subcategory);
       }
     }
     window.addEventListener('hashchange', filterCards);
