@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" fill="none">
+  <defs>
+    <linearGradient id="paper" x2=".4" y2="1"><stop stop-color="#ffe69e"/><stop offset="1" stop-color="#efb749"/></linearGradient>
+    <linearGradient id="badge" x2=".3" y2="1"><stop stop-color="#91d6aa"/><stop offset="1" stop-color="#41956e"/></linearGradient>
+    <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="8"/></filter>
+    <path id="spark" d="M0-12Q1-1 11 0 1 1 0 12-1 1-11 0-1-1 0-12Z"/>
+  </defs>
+  <g transform="rotate(-12 240 121)" stroke="white" stroke-width="1.5">
+    <ellipse cx="240" cy="121" rx="172" ry="63" opacity=".8" stroke-dasharray="5 7"/>
+    <ellipse cx="240" cy="121" rx="145" ry="50" opacity=".65"/>
+  </g>
+  <g fill="white"><use href="#spark" transform="translate(113 88) scale(1.3)"/><use href="#spark" transform="translate(368 156)"/><circle cx="141" cy="180" r="4"/><circle cx="387" cy="88" r="4"/></g>
+  <use href="#spark" transform="translate(324 45) scale(.85)" fill="#d4a651"/>
+  <ellipse cx="241" cy="200" rx="81" ry="10" fill="#b2853d" opacity=".3" filter="url(#blur)"/>
+  <g transform="rotate(-7 237 121)" stroke-linejoin="round">
+    <path d="M184 44h66l43 43v96q0 17-17 17h-92q-17 0-17-17V61q0-17 17-17Z" fill="#ce9234" transform="translate(4 5)"/>
+    <path d="M184 44h66l43 43v96q0 17-17 17h-92q-17 0-17-17V61q0-17 17-17Z" fill="url(#paper)" stroke="#fff4cb" stroke-width="3"/>
+    <path d="M250 44v29q0 14 14 14h29Z" fill="#fff1ba"/>
+    <path d="M181 76V63q0-6 6-6h24" stroke="#fff4c4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M220 45v85" stroke="#b77d31" stroke-width="19"/>
+    <g fill="#fff2b6">
+      <path d="M211 50h10v7h-10zm8 10h10v7h-10zm-8 10h10v7h-10zm8 10h10v7h-10zm-8 10h10v7h-10zm8 10h10v7h-10zm-8 10h10v7h-10z"/>
+    </g>
+    <rect x="207" y="122" width="26" height="29" rx="7" fill="#fff1bc" stroke="#bd873a" stroke-width="3"/>
+    <rect x="216" y="132" width="8" height="11" rx="3" fill="#bd873a"/>
+    <path d="M188 174h44m-44 10h31" stroke="#d39a41" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(295 159)">
+    <circle cy="5" r="34" fill="#347652"/>
+    <circle r="34" fill="url(#badge)" stroke="#f1ffdc" stroke-width="3"/>
+    <path d="M0 18v-35m-12 12L0-17 12-5M-17 11v9h34v-9" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

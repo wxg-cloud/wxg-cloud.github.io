@@ -41,12 +41,14 @@ nav[hidden] { display: none; }
 .idm { --accent: #277c39; --tint: #eaf8e9; }
 .activation { --accent: #7253bd; --tint: #f3edff; }
 .ego { --accent: #b24c60; --tint: #fff0f3; }
+.hatchzip { --accent: #956322; --tint: #fff5df; }
 .cover { display: grid; place-items: center; background: linear-gradient(125deg, #e4f3ff, #c2d6ff); aspect-ratio: 2 / 1; }
 .flclash .cover { background: linear-gradient(125deg, #e1fbf2, #b3ede5); }
 .hibit .cover { background: linear-gradient(125deg, #fff2d8, #ffdac6); }
 .idm .cover { background: linear-gradient(125deg, #e2f3ff, #d2efdb); }
 .activation .cover { background: linear-gradient(125deg, #f0e8ff, #d8d7ff); }
 .ego .cover { background: linear-gradient(125deg, #ffece5, #f8d2e3); }
+.hatchzip .cover { background: linear-gradient(125deg, #fff4d8, #f5dfb0); }
 .cover img { display: block; width: 100%; }
 .info { padding: 20px 22px 23px; position: relative; }
 .category { display: flex; align-items: center; gap: 9px; color: var(--accent); font-size: 14px; font-weight: 600; line-height: 20px; }
