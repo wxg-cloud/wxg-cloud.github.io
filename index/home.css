@@ -42,6 +42,7 @@ nav[hidden] { display: none; }
 .activation { --accent: #7253bd; --tint: #f3edff; }
 .ego { --accent: #b24c60; --tint: #fff0f3; }
 .hatchzip { --accent: #956322; --tint: #fff5df; }
+.river-pilot { --accent: #4263b8; --tint: #edf1ff; }
 .cover { display: grid; place-items: center; background: linear-gradient(125deg, #e4f3ff, #c2d6ff); aspect-ratio: 2 / 1; }
 .flclash .cover { background: linear-gradient(125deg, #e1fbf2, #b3ede5); }
 .hibit .cover { background: linear-gradient(125deg, #fff2d8, #ffdac6); }
@@ -49,6 +50,7 @@ nav[hidden] { display: none; }
 .activation .cover { background: linear-gradient(125deg, #f0e8ff, #d8d7ff); }
 .ego .cover { background: linear-gradient(125deg, #ffece5, #f8d2e3); }
 .hatchzip .cover { background: linear-gradient(125deg, #fff4d8, #f5dfb0); }
+.river-pilot .cover { background: linear-gradient(125deg, #e9f4ff, #d4dafa); }
 .cover img { display: block; width: 100%; }
 .info { padding: 20px 22px 23px; position: relative; }
 .category { display: flex; align-items: center; gap: 9px; color: var(--accent); font-size: 14px; font-weight: 600; line-height: 20px; }
@@ -75,6 +77,7 @@ p { font-size: 14px; color: #64718a; line-height: 1.6; }
   .heading { margin: 30px 0 20px; align-items: flex-start; flex-direction: column; gap: 18px; }
   h1 { font-size: 26px; }
   nav { width: 100%; }
+  .heading > nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   nav a { flex: 1; justify-content: center; padding: 9px 4px; gap: 6px; font-size: 14px; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .card { border-radius: 18px; }

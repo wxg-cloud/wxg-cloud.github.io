@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" fill="none">
+  <defs>
+    <linearGradient id="wing" x1="175" y1="69" x2="304" y2="167" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#d4e9ff"/></linearGradient>
+    <linearGradient id="fold" x1="232" y1="109" x2="286" y2="171" gradientUnits="userSpaceOnUse"><stop stop-color="#8baef0"/><stop offset="1" stop-color="#4d68bd"/></linearGradient>
+    <linearGradient id="node" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#97c9f7"/><stop offset="1" stop-color="#6788d5"/></linearGradient>
+    <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="8"/></filter>
+    <path id="spark" d="M0-12Q1-1 11 0 1 1 0 12-1 1-11 0-1-1 0-12Z"/>
+    <g id="agent"><circle cy="3" r="22" fill="#607fbd" opacity=".45"/><circle r="22" fill="url(#node)" stroke="#f5fbff" stroke-width="2.5"/><rect x="-13" y="-8" width="26" height="17" rx="6" fill="#f5fbff"/><path d="M0-8v-5" stroke="#f5fbff" stroke-width="2"/><circle cy="-14" r="2" fill="#f5fbff"/><g fill="#587ab9"><circle cx="-5" r="2"/><circle cx="5" r="2"/></g></g>
+  </defs>
+  <g transform="rotate(-12 240 121)" stroke="white" stroke-width="1.5">
+    <ellipse cx="240" cy="121" rx="172" ry="63" opacity=".8" stroke-dasharray="5 7"/>
+    <ellipse cx="240" cy="121" rx="145" ry="50" opacity=".65"/>
+  </g>
+  <g fill="white"><use href="#spark" transform="translate(112 90) scale(1.2)"/><use href="#spark" transform="translate(376 150)"/><circle cx="138" cy="183" r="4"/><circle cx="385" cy="85" r="4"/></g>
+  <use href="#spark" transform="translate(315 43) scale(.8)" fill="#8b9fda"/>
+  <ellipse cx="244" cy="199" rx="89" ry="10" fill="#6887c5" opacity=".27" filter="url(#blur)"/>
+  <path d="M155 142q10-37 47-29m-32 71q31 14 59-22m77-59q17 12 23 33" stroke="#90aee0" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"/>
+  <g transform="rotate(-8 240 120)" stroke-linejoin="round">
+    <path d="m166 109 155-48-45 120-39-41-33 25-2-45Z" fill="#6182c6" opacity=".45" transform="translate(1 6)"/>
+    <path d="m166 109 155-48-45 120-39-41-33 25-2-45Z" fill="url(#wing)" stroke="#f9fcff" stroke-width="3"/>
+    <path d="m202 120 119-59-84 79-33 25Z" fill="url(#fold)"/>
+    <path d="m237 140-33 25 13-43 104-61" fill="#abc8f4"/>
+    <path d="m217 122 20 18 39 41" stroke="#f6fbff" stroke-width="2"/>
+  </g>
+  <use href="#agent" transform="translate(150 156)"/>
+  <use href="#agent" transform="translate(190 194) scale(.75)"/>
+  <use href="#agent" transform="translate(327 153) scale(.9)"/>
+</svg>
